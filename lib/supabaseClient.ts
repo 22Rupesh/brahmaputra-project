@@ -1,11 +1,14 @@
+import { createClient } from '@supabase/supabase-js';
 
-// @ts-nocheck
-const { createClient } = globalThis.supabase;
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-const supabaseUrl = 'https://fibqcpyzurkzhepvffuf.supabase.co';
+if (!supabaseUrl || !supabaseAnonKey) {
+  throw new Error(
+    'Missing Supabase configuration. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in a local .env file (see .env.example).',
+  );
+}
 
-// WARNING: It is safe to use the ANONYMOUS KEY in a browser when Row Level Security (RLS) is enabled on your tables.
-// NEVER expose the SERVICE_ROLE_KEY in client-side code.
-const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZpYnFjcHl6dXJremhlcHZmZnVmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTcxODg1NTEsImV4cCI6MjA3Mjc2NDU1MX0.EVaB5MFd_OfNzvn7p5be70lQLI7sJpMjumCVhlUZQ08';
-
+// The anonymous key is public by design; access control must be enforced with
+// Supabase Row Level Security. Never put a service-role key in this file.
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
